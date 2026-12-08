@@ -6,7 +6,7 @@ extends Control
 func _ready() -> void:
 	var id := GameState.current_planet
 	if id == "":
-		title_label.text = "Konec igre! Matko je pri prijatelju."
+		title_label.text = "Konec igre! Matko je dobil licenco pilota."
 		finish_button.text = "Igraj znova"
 	else:
 		title_label.text = GameState.planet_name(id) + " (začasna scena)"
