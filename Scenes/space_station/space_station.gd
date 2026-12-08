@@ -20,17 +20,6 @@ extends Node3D
 # Za testiranje postaje samo zase (F6): kateri obisk naj simulira.
 @export_range(1, 2) var debug_visit: int = 1
 
-var intro_by_visit: Dictionary = {
-	1: [
-		"Matko: Računalnik je popravljen! Zdaj lahko izberem ladjo za obisk tržnice. Hmm... kdaj je pravilen čas odhoda?",
-		"Premikaj se s puščicami ali WASD. Pritisni E ob računalniku.",
-	],
-	2: [
-		"Matko: Zdaj pa še zadnja ladja, do prijatelja! Ampak najprej moram ugotoviti pravi čas odhoda.",
-		"Pritisni E ob računalniku.",
-	],
-}
-
 var plan_by_visit: Dictionary = {
 	1: [0, 0, 0, 1, 1, 1, 2, 2, 2, 2],   # Lahko, Srednje, Težko
 	2: [3, 3, 3, 3, 4, 4, 4, 4, 4, 4],   # Potovanje and Obratno
@@ -47,11 +36,12 @@ var solved: bool = false
 var arrow_tween: Tween
 
 const StationDirector := preload("res://Scripts/Polish/station_director.gd")
+const Story := preload("res://Scripts/Polish/story.gd")
 var director: StationDirector
 
 func _ready() -> void:
-	# Če postajo zaženeš samo zase, simuliraj, da je bil prejšnji planet opravljen.
-	if GameState.completed_planets.is_empty():
+	# Če postajo zaženeš samo zase (F6), simuliraj, da je bil prejšnji planet opravljen.
+	if not GameState.in_game and GameState.completed_planets.is_empty():
 		for i in debug_visit:
 			GameState.completed_planets.append(GameState.PLANET_ORDER[i])
 	visit = GameState.station_visit()
@@ -77,10 +67,10 @@ func _ready() -> void:
 # ---------- uvod ----------
 
 func show_intro() -> void:
-	var next := GameState.next_planet()
-	intro_lines.assign([
-		"Matko: Naslednji let: %s. Ladja me že čaka pri vratih %s." % [GameState.planet_name(next), StationDirector.GATE_NAME],
-	])
+	# Zgodba: inštruktorica Vega pošlje Matka na naslednji preizkus
+	intro_lines.assign(Story.station_lines())
+	if intro_lines.is_empty():
+		return
 	intro_active = true
 	intro_index = 0
 	intro_text.text = intro_lines[0]

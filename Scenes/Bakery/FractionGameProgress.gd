@@ -13,5 +13,10 @@ func complete_mode(mode: int) -> void:
 	if not completed_modes.has(mode):
 		completed_modes.append(mode)
 
+func reset() -> void:
+	intro_shown = false
+	outro_shown = false
+	completed_modes.clear()
+
 func all_completed() -> bool:
 	return completed_modes.size() >= 3

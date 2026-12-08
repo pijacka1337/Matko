@@ -15,15 +15,15 @@ extends Node3D
 @onready var message_text: Label = $"IntroLayer/Margin/Box/VBox/IntroText"
 
 const INTRO_LINES: Array[String] = [
-	"Matko: Komaj čakam da obiščem svojega prijatelja, ampak najprej moram kupiti vozovnico za ladjo!",
-	"Matko: Hmm precej ljudi čaka v vrsti, morda imajo težave... ",
-	"Mogoče moram najprej pomagati delavcu, da bo lahko dobim vozovnico.",
+	"Matko: Prvi preizkus akademije. Najprej se moram prijaviti pri okencu.",
+	"Matko: Hmm, precej ljudi čaka v vrsti, morda imajo težave ...",
+	"Mogoče moraš najprej pomagati delavcu za okencem.",
 	"Za premikanje uporabi tipke W, A, S, D, za interakcijo tipko E. Srečno!",
 ]
 
 # besedilo po opravljenih vseh postajah
 const OUTRO_LINES: Array[String] = [
-	"Uspešno si popravil računalnik! Sedaj lahko nadaljuješ svojo avanturo! Pojdi skozi vrata na desni, da zaključiš stopnjo!",
+	"Uspešno si popravil računalnik! Preizkus je skoraj opravljen. Pojdi skozi vrata na desni, da ga zaključiš!",
 ]
 
 var player_near_character: bool = false
