@@ -46,6 +46,9 @@ var puzzle_open: bool = false
 var solved: bool = false
 var arrow_tween: Tween
 
+const StationDirector := preload("res://Scripts/Polish/station_director.gd")
+var director: StationDirector
+
 func _ready() -> void:
 	# Če postajo zaženeš samo zase, simuliraj, da je bil prejšnji planet opravljen.
 	if GameState.completed_planets.is_empty():
@@ -60,12 +63,24 @@ func _ready() -> void:
 	puzzle.puzzle_completed.connect(_on_puzzle_completed)
 	route_map.travel_requested.connect(_on_travel_requested)
 	start_arrow_bounce()
+	# Uganka z uro je odstranjena (predolga in za osnovno šolo). Terminal ostane
+	# kot okras, vkrcaš se pri vratih A1 (StationDirector).
+	solved = true
+	guide.visible = false
+	set_hint_visible(false)
+	# Kosmodrom: vrata, vkrcevalni most, ladja ob vratih, tabla odhodov (Scripts/Polish)
+	director = StationDirector.new()
+	add_child(director)
+	director.setup(self)
 	show_intro()
 
 # ---------- uvod ----------
 
 func show_intro() -> void:
-	intro_lines.assign(intro_by_visit[visit])
+	var next := GameState.next_planet()
+	intro_lines.assign([
+		"Matko: Naslednji let: %s. Ladja me že čaka pri vratih %s." % [GameState.planet_name(next), StationDirector.GATE_NAME],
+	])
 	intro_active = true
 	intro_index = 0
 	intro_text.text = intro_lines[0]
@@ -154,9 +169,8 @@ func show_route_map() -> void:
 
 func _on_travel_requested(planet_id: String) -> void:
 	route_layer.visible = false
-	await matko_boards()
-	await ship_departs(planet_id)
-	GameState.go_to_planet(planet_id)
+	# Matko gre skozi vrata in most na ladjo, ladja vzleti (preskok: Presledek)
+	await director.board_and_depart(planet_id)
 	
 func matko_boards() -> void:
 	var model := player.get_node_or_null("Matko") as Node3D
