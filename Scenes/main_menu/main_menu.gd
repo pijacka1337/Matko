@@ -373,7 +373,7 @@ func _build_ui() -> void:
 
 	var title := UiKit.title_label("MATKO", 132)
 	_menu.add_child(title)
-	var caption := UiKit.caption_label("Vesoljska pustolovščina med planeti znanja", 14)
+	var caption := UiKit.caption_label("Vesoljska akademija Orion", 14)
 	caption.add_theme_font_override("font", UiKit.display_font(700, 3))
 	_menu.add_child(caption)
 
