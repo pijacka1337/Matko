@@ -11,18 +11,21 @@ const PLANETS: Dictionary = {
 	"stevila": {
 		"name": "Planet števil",
 		"desc": "Števila in računanje",
+		"brief": "Pilot mora hitro in natančno računati.",
 		"texture": "res://Assets/Sprites/planets/planet06.png",
 		"scene": "res://Scenes/numbers_planet/numbers_planet.tscn",
 	},
 	"merske_enote": {
 		"name": "Planet merskih enot",
 		"desc": "Tržnica in tehtnica",
+		"brief": "Pri nalaganju ladje je natančno merjenje mase ključno.",
 		"texture": "res://Assets/Sprites/planets/planet09.png",
 		"scene": "res://Scenes/market/market_scene/market.tscn",
 	},
 	"ulomki": {
 		"name": "Planet ulomkov",
-		"desc": "Pekarna prijatelja",
+		"desc": "Pekarna in ulomki",
+		"brief": "Gorivo in tovor je treba razdeliti na prave dele.",
 		"texture": "res://Assets/Sprites/planets/planet02.png",
 		"scene": "res://Scenes/Bakery/Bakery.tscn",
 	},
@@ -52,13 +55,20 @@ func is_next(id: String) -> bool:
 func station_visit() -> int:
 	return clampi(completed_planets.size(), 1, 2)
 
+## true, ko teče prava igra (nova ali nadaljevana) – postaja takrat ne simulira napredka za test.
+var in_game := false
+
+## Nova igra se začne na postaji, kjer inštruktorica Vega razloži zgodbo (Scripts/Polish/story.gd).
 func start_game() -> void:
 	completed_planets.clear()
 	MarketGameProgress.reset()
 	NumbersGameProgress.reset()
+	FractionGameProgress.reset()
 	total_mistakes = 0
 	_finishing = false
-	go_to_planet(PLANET_ORDER[0])
+	in_game = true
+	current_planet = ""
+	_change_scene(STATION_SCENE, "Postaja Orion", "Vesoljska akademija")
 
 func go_to_planet(id: String) -> void:
 	current_planet = id
@@ -81,7 +91,7 @@ func finish_planet(id: String, mistakes: int) -> void:
 		current_planet = ""
 		_change_scene(ENDING_SCENE)
 	else:
-		_change_scene(STATION_SCENE, "Vesoljska postaja", "Vkrcanje pri vratih A1")
+		_change_scene(STATION_SCENE, "Postaja Orion", "Vkrcanje pri vratih A1")
 
 func _change_scene(path: String, title: String = "", subtitle: String = "") -> void:
 	var target := path
