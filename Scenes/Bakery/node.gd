@@ -1,14 +1,14 @@
 extends Node
 
 const INTRO_LINES: Array[String] = [
-	"Matko: Ravno pravi čas za svež prigrizek! Ampak v pekarni je kar velika gneča ... Pekarju bom pomagal izpolniti naročila, da lahko čim prej nadaljujem svojo avanturo!",
+	"Matko: Preizkus ulomkov: pekar potrebuje pomoč pri naročilih. Tudi gorivo na ladji je treba razdeliti na prave dele!",
 	"Vsaka stranka želi določen del pice. Razreži pico na prave kose in jih povleci na krožnik.",
 	"Za premikanje uporabi tipke W, A, S, D, za interakcijo tipko E. Srečno!",
 ]
 
 # besedilo po opravljenih vseh naročilih
 const OUTRO_LINES: Array[String] = [
-	"Odlično! Vsa naročila so izpolnjena in pekar je zelo vesel! Sedaj lahko nadaljuješ svojo avanturo! Pojdi skozi vrata pekarne, da zaključiš stopnjo!",
+	"Odlično! Vsa naročila so izpolnjena in pekar je zelo vesel! Pojdi skozi vrata pekarne, da zaključiš preizkus!",
 ]
 
 @onready var player = $"../Player"

@@ -1,17 +1,17 @@
 extends Node
 
 const INTRO_LINES: Array[String] = [
-	"Matko: Ravno pravi čas za nakupe! Ampak je kar velika gneča ... Strankam bom pomagal pri tehtanju, da lahko čim prej nadaljujem svojo avanturo!",
+	"Matko: Preizkus merjenja: na tržnici moram strankam pomagati pri tehtanju. Natančnost je za pilota ključna!",
 	"Za premikanje uporabi tipke W, A, S, D, za interakcijo tipko E, za obračanje kamere pa drži desni gumb miške in jo premikaj. Srečno!",
 ]
 
 # besedilo po opravljenih vseh postajah
 const OUTRO_LINES: Array[String] = [
-	"Uspešno opravljeno! Sedaj lahko nadaljuješ svojo avanturo! Pojdi skozi vrata trgovine, da zaključiš stopnjo!",
+	"Uspešno opravljeno! Pojdi skozi vrata trgovine, da zaključiš preizkus!",
 ]
 
 # napis nad vrati, dokler niso opravljene vse postaje
-const GATE_TEXT := "Pomagati moraš vsem strankam na vseh postajah, preden lahko nadaljuješ avanturo!"
+const GATE_TEXT := "Pomagati moraš vsem strankam na vseh postajah, preden lahko zaključiš preizkus!"
 
 @onready var player = $"../Player"
 @onready var message_layer: CanvasLayer = $"../IntroLayer"
