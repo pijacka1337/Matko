@@ -57,6 +57,7 @@ func start_game() -> void:
 	MarketGameProgress.reset()
 	NumbersGameProgress.reset()
 	NihanjeGameProgress.reset()
+	ElektrikaGameProgress.reset()
 	total_mistakes = 0
 	go_to_planet(PLANET_ORDER[0])
 
