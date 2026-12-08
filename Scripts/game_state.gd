@@ -63,6 +63,8 @@ func start_game() -> void:
 	completed_planets.clear()
 	MarketGameProgress.reset()
 	NumbersGameProgress.reset()
+	NihanjeGameProgress.reset()
+	ElektrikaGameProgress.reset()
 	FractionGameProgress.reset()
 	total_mistakes = 0
 	_finishing = false
