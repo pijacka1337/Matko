@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Proslave in nagrade (Autoload: Celebration)
-##  - planet_completed(id): konfeti + "PREIZKUS OPRAVLJEN!" (GameState.finish_planet jo počaka)
+##  - planet_completed(id): konfeti + "PLANET OPRAVLJEN!" (GameState.finish_planet jo počaka)
 ##  - na zaključnem zaslonu doda 1–3 zvezdice glede na število napak in konfete
 
 const UiKit := preload("res://Scripts/Polish/ui_kit.gd")
@@ -89,7 +89,7 @@ func planet_completed(id: String) -> void:
 	var caption := UiKit.caption_label("Odlično!", 22)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(caption)
-	var title := UiKit.title_label("PREIZKUS OPRAVLJEN!", 76)
+	var title := UiKit.title_label("PLANET OPRAVLJEN!", 76)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 	var planet_label := Label.new()
