@@ -1,11 +1,14 @@
 extends Control
 
+const BAKERY_SCENE := "res://Scenes/Bakery/Bakery.tscn"
+
 @onready var OBJECT_DISTANCE_CM := 15.0 + (randf() - 0.5) * 4
 @onready var FOCAL_LENGTH_CM := OBJECT_DISTANCE_CM / 2 + (randf() - 0.5) * 2
 const ANSWER_TOLERANCE_CM := 0.2
 
 var prediction_cm := NAN
 var expected_image_distance_cm := 0.0
+var finished := false
 
 @onready var content: GridContainer = $ScrollContainer/MarginContainer/HBoxContainer
 @onready var view = $ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/SimulationView
@@ -54,6 +57,8 @@ func _on_calculator_result_calculated(value: float) -> void:
 
 
 func _on_check_button_pressed() -> void:
+	if finished:
+		return
 	if is_nan(prediction_cm):
 		feedback_label.text = "Najprej s kalkulatorjem izračunaj razdaljo slike."
 		return
@@ -66,11 +71,14 @@ func _on_check_button_pressed() -> void:
 		return
 
 	feedback_label.text = "Odlično! Slika je izostrena."
+	finished = true
 	slider.editable = false
 	check_button.disabled = true
-	return_to_planet()
+	LightGameProgress.completed[1] = true
+	get_tree().create_timer(1.0).timeout.connect(return_to_planet)
 
 func return_to_planet() -> void:
-	# TBD
-	print("Igra končana")
-	pass
+	get_tree().change_scene_to_file(BAKERY_SCENE)
+
+func _on_back_button_pressed() -> void:
+	return_to_planet()

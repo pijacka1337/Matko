@@ -49,7 +49,9 @@ func _ready() -> void:
 	+ "balona znaša pritisk (p) %.2f kPa, temperatura zraka (T) pa %.2f K. " \
 	+ "Pritisk v balonu je enak pritisku zraka. Uporabiš lahko tudi " \
 	+ "konstanto idealnega plina R.") \
-	% [balloon_mass, balloon_radius, air_molar_mass, air_pressure, air_temp]
+	% [balloon_mass, balloon_radius, GRAVITY, air_molar_mass, air_pressure, air_temp]
+	
+	$Calculator.set_target_symbol("T_b")
 	
 	$Calculator.add_symbol("m", "m", balloon_mass)
 	$Calculator.add_symbol("r", "r", balloon_radius)

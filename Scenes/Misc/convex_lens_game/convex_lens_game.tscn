@@ -99,9 +99,15 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 autowrap_mode = 3
 
+[node name="BackButton" type="Button" parent="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Nazaj v pekarno"
+
 [node name="Calculator" parent="ScrollContainer/MarginContainer/HBoxContainer" unique_id=1723894221 instance=ExtResource("3_oer36")]
 layout_mode = 2
 
 [connection signal="value_changed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/DistanceSlider" to="." method="_on_distance_slider_value_changed"]
 [connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/CheckButton" to="." method="_on_check_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="result_calculated" from="ScrollContainer/MarginContainer/HBoxContainer/Calculator" to="." method="_on_calculator_result_calculated"]

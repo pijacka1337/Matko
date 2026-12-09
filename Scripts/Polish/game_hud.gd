@@ -134,9 +134,9 @@ func _objective_for(scene: Node) -> String:
 	#		return "Popravi računalnik – pritisni E ob njem"
 	#	return "Pogovori se z delavcem za pultom"
 
-	# pekarna ("ulomki") je izklopljena v GameState
-	#if path == _scene_of("ulomki"):
-	#	return "Pomagaj pekarju razrezati pice – pritisni E pri pultu"
+	if path == _scene_of("ulomki"):
+		var next := LightGameProgress.next_game()
+		return "Vrni se k pultu in zaključi planet (E)" if next == -1 else "Pri pultu opravi: %s (E)" % LightGameProgress.TITLES[next]
 	
 	if path == "res://Scenes/force_planet/planet.tscn":
 		return "Preglej vremenski balon"

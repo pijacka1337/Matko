@@ -1,5 +1,8 @@
 extends Control
 
+const BAKERY_SCENE := "res://Scenes/Bakery/Bakery.tscn"
+var finished := false
+
 @onready var content: GridContainer = $ScrollContainer/MarginContainer/HBoxContainer
 
 var n1 := 1.5
@@ -20,7 +23,7 @@ func _ready() -> void:
 	slider.value = alpha
 	
 	# generate the prompt
-	n1 = 1.0 + randf()
+	n1 = snappedf(randf_range(1.1, 2.0), 0.01)
 	n2 = 1.0
 	print("[Expected answer] Refraction critical angle: %s degrees" % str(rad_to_deg(asin(n2 / n1))))
 	var prompt = "S pomočjo drsnika Matku pomagaj laser obrniti tako, da se bo na gladini tekočine zgodil popoln odboj. Lomni količnik spodnje tekočine n₁ je %.2f, količnik zgornje tekočine n₂ je %.2f. Nato s kalkulatorjem izračunaj še točno pri katerem vpadnem kotu alfa se to zgodi." % [n1, n2]
@@ -47,13 +50,18 @@ func _on_angle_slider_value_changed(value: float) -> void:
 
 
 func _on_calculator_result_calculated(value: float) -> void:
+	if finished:
+		return
 	var crit_angle := rad_to_deg(asin(n2 / n1))
 	if alpha > crit_angle and abs(value - crit_angle) < 2:
+		finished = true
+		LightGameProgress.completed[0] = true
 		return_to_planet()
 	else:
 		print("Odgovor ni pravilen")
 	
 func return_to_planet() -> void:
-	# TBD
-	print("Igra končana")
-	pass
+	get_tree().change_scene_to_file(BAKERY_SCENE)
+
+func _on_back_button_pressed() -> void:
+	return_to_planet()

@@ -1,14 +1,14 @@
 extends Node
 
 const INTRO_LINES: Array[String] = [
-	"Matko: Preizkus ulomkov: pekar potrebuje pomoč pri naročilih. Tudi gorivo na ladji je treba razdeliti na prave dele!",
-	"Vsaka stranka želi določen del pice. Razreži pico na prave kose in jih povleci na krožnik.",
-	"Za premikanje uporabi tipke W, A, S, D, za interakcijo tipko E. Srečno!",
+	"Matko: V pekarni bom popravil optiko ladje s tremi preizkusi svetlobe.",
+	"Pri pultu najprej reši lom svetlobe, nato zbiralno in razpršilno lečo. Pritisni E za naslednjo nalogo.",
+	"Premikanje: W, A, S, D. Interakcija: E. Po vseh treh nalogah se vrni k pultu.",
 ]
 
 # besedilo po opravljenih vseh naročilih
 const OUTRO_LINES: Array[String] = [
-	"Odlično! Vsa naročila so izpolnjena in pekar je zelo vesel! Pojdi skozi vrata pekarne, da zaključiš preizkus!",
+	"Optika ladje deluje! Vrni se k pultu in pritisni E, da zaključiš planet.",
 ]
 
 @onready var player = $"../Player"
@@ -22,11 +22,11 @@ var message_active: bool = false
 
 func _ready() -> void:
 	message_layer.visible = false
-	if not FractionGameProgress.intro_shown:
-		FractionGameProgress.intro_shown = true
+	if not LightGameProgress.intro_shown:
+		LightGameProgress.intro_shown = true
 		show_message(INTRO_LINES)
-	elif FractionGameProgress.all_completed() and not FractionGameProgress.outro_shown:
-		FractionGameProgress.outro_shown = true
+	elif LightGameProgress.all_completed() and not LightGameProgress.outro_shown:
+		LightGameProgress.outro_shown = true
 		show_message(OUTRO_LINES)
 
 
