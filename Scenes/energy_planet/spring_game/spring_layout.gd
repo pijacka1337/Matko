@@ -2,6 +2,8 @@ extends Control
 
 signal completed
 
+const PLANET_SCENE := "res://Scenes/energy_planet/energy_planet.tscn"
+
 const GRAVITY := 9.81
 const ANSWER_TOLERANCE_N_PER_M := 1.0
 
@@ -102,8 +104,13 @@ func _on_check_button_pressed() -> void:
 	slider.editable = false
 	check_button.disabled = true
 	calculator.disable = true
+	EnergyGameProgress.completed[1] = true
 	completed.emit()
 
 
 func _on_run_button_pressed() -> void:
 	view.running = !view.running
+
+
+func _on_return_button_pressed() -> void:
+	get_tree().change_scene_to_file(PLANET_SCENE)

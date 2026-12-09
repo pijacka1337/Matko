@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wlr5dv7ad16e"]
 
-[ext_resource type="Script" uid="uid://c7wsvksiwi00c" path="res://Scenes/Misc/spring_game/spring_layout.gd" id="1_layout"]
-[ext_resource type="Script" uid="uid://doct018a38te1" path="res://Scenes/Misc/spring_game/simulation_view.gd" id="2_view"]
+[ext_resource type="Script" uid="uid://c7wsvksiwi00c" path="res://Scenes/energy_planet/spring_game/spring_layout.gd" id="1_layout"]
+[ext_resource type="Script" uid="uid://doct018a38te1" path="res://Scenes/energy_planet/spring_game/simulation_view.gd" id="2_view"]
 [ext_resource type="PackedScene" uid="uid://n0fgo8k7omwh" path="res://Scenes/Misc/calculator/Calculator.tscn" id="3_calculator"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_simulation"]
@@ -105,10 +105,16 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 autowrap_mode = 3
 
+[node name="ReturnButton" type="Button" parent="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Nazaj na planet"
+
 [node name="Calculator" parent="ScrollContainer/MarginContainer/HBoxContainer" unique_id=159471984 instance=ExtResource("3_calculator")]
 layout_mode = 2
 
 [connection signal="value_changed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/StiffnessSlider" to="." method="_on_stiffness_slider_value_changed"]
 [connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CheckButton" to="." method="_on_check_button_pressed"]
 [connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/RunButton" to="." method="_on_run_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
 [connection signal="result_calculated" from="ScrollContainer/MarginContainer/HBoxContainer/Calculator" to="." method="_on_calculator_result_calculated"]

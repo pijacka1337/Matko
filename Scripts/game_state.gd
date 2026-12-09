@@ -5,7 +5,7 @@ const PLACEHOLDER_SCENE: String = "res://Scenes/placeholder_planet.tscn"
 const ENDING_SCENE: String = "res://Scenes/ending.tscn"
 
 # "stevila", "ulomki" (pekarna) in "krozenje_nihanje" (lastni planet) so izklopljeni: naloge kroženja in nihanja so zdaj na tržnici
-const PLANET_ORDER: Array[String] = ["force_planet", "merske_enote", "elektrika_magnetizem"]
+const PLANET_ORDER: Array[String] = ["force_planet", "merske_enote", "elektrika_magnetizem", "energy_planet"]
 
 # Poti do scen planetov
 const PLANETS: Dictionary = {
@@ -50,6 +50,13 @@ const PLANETS: Dictionary = {
 		"brief": "Ladijski sistemi tečejo na elektriko: pilot mora razumeti polja, kondenzatorje in nihajne kroge.",
 		"texture": "res://Assets/Sprites/planets/planet03.png",
 		"scene": "res://Scenes/elektrika_magnetizem/elektrika_planet.tscn",
+	},
+	"energy_planet": {
+		"name": "Planet energije",
+		"desc": "Klanec in vzmet",
+		"brief": "Za varno pot mora pilot izračunati energijo na klancu in pri vzmeti.",
+		"texture": "res://Assets/Sprites/planets/planet06.png",
+		"scene": "res://Scenes/energy_planet/energy_planet.tscn",
 	},
 	"krozenje_nihanje": {
 		"name": "Planet kroženja in nihanja",
@@ -101,6 +108,7 @@ func start_game() -> void:
 	NumbersGameProgress.reset()
 	NihanjeGameProgress.reset()
 	ElektrikaGameProgress.reset()
+	EnergyGameProgress.reset()
 	#FractionGameProgress.reset()
 	total_mistakes = 0
 	_finishing = false
