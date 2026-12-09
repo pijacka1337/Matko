@@ -50,10 +50,10 @@ const StationDirector := preload("res://Scripts/Polish/station_director.gd")
 var director: StationDirector
 
 func _ready() -> void:
-	# Če postajo zaženeš samo zase (F6), simuliraj, da je bil prejšnji planet opravljen.
-	if not GameState.in_game and GameState.completed_planets.is_empty():
-		for i in debug_visit:
-			GameState.completed_planets.append(GameState.PLANET_ORDER[i])
+	# Če postajo zaženeš samo zase, simuliraj, da je bil prejšnji planet opravljen.
+	#if GameState.completed_planets.is_empty():
+	#	for i in debug_visit:
+	#		GameState.completed_planets.append(GameState.PLANET_ORDER[i])
 	visit = GameState.station_visit()
 
 	puzzle_layer.visible = false

@@ -137,6 +137,9 @@ func _objective_for(scene: Node) -> String:
 	# pekarna ("ulomki") je izklopljena v GameState
 	#if path == _scene_of("ulomki"):
 	#	return "Pomagaj pekarju razrezati pice – pritisni E pri pultu"
+	
+	if path == "res://Scenes/force_planet/planet.tscn":
+		return "Preglej vremenski balon"
 
 	# tržnica ("merske_enote") zdaj gosti naloge kroženja in nihanja
 	for id in [["merske_enote", NihanjeGameProgress], ["elektrika_magnetizem", ElektrikaGameProgress]]:
