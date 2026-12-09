@@ -86,8 +86,14 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_simulation")
 script = ExtResource("2_6xruj")
 
+[node name="BackButton" type="Button" parent="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Nazaj v pekarno"
+
 [node name="Calculator" parent="ScrollContainer/MarginContainer/HBoxContainer" unique_id=1723894221 instance=ExtResource("1_fb5qj")]
 layout_mode = 2
 
 [connection signal="value_changed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/AngleSlider" to="." method="_on_angle_slider_value_changed"]
+[connection signal="pressed" from="ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="result_calculated" from="ScrollContainer/MarginContainer/HBoxContainer/Calculator" to="." method="_on_calculator_result_calculated"]

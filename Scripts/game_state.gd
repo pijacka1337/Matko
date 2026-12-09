@@ -4,8 +4,8 @@ const STATION_SCENE: String = "res://Scenes/space_station/space_station.tscn"
 const PLACEHOLDER_SCENE: String = "res://Scenes/placeholder_planet.tscn"
 const ENDING_SCENE: String = "res://Scenes/ending.tscn"
 
-# "stevila", "ulomki" (pekarna) in "krozenje_nihanje" (lastni planet) so izklopljeni: naloge kroženja in nihanja so zdaj na tržnici
-const PLANET_ORDER: Array[String] = ["force_planet", "merske_enote", "elektrika_magnetizem", "energy_planet"]
+# "stevila" in samostojni "krozenje_nihanje" sta izklopljena; naloge kroženja in nihanja so na tržnici.
+const PLANET_ORDER: Array[String] = ["force_planet", "merske_enote", "elektrika_magnetizem", "energy_planet", "ulomki"]
 
 # Poti do scen planetov
 const PLANETS: Dictionary = {
@@ -30,13 +30,13 @@ const PLANETS: Dictionary = {
 		"texture": "res://Assets/Sprites/planets/planet01.png",
 		"scene": "res://Scenes/force_planet/landing.tscn",
 	},
-#	"ulomki": {
-#		"name": "Planet ulomkov",
-#		"desc": "Pekarna in ulomki",
-#		"brief": "Gorivo in tovor je treba razdeliti na prave dele.",
-#		"texture": "res://Assets/Sprites/planets/planet02.png",
-#		"scene": "res://Scenes/Bakery/Bakery.tscn",
-#	},
+	"ulomki": {
+		"name": "Pekarna svetlobe",
+		"desc": "Lom svetlobe in leče",
+		"brief": "Pilot mora usmeriti svetlobo in izostriti sliko, da popravi optiko ladje.",
+		"texture": "res://Assets/Sprites/planets/planet02.png",
+		"scene": "res://Scenes/Bakery/Bakery.tscn",
+	},
 #	"krozenje_nihanje": {
 #		"name": "Planet kroženja in nihanja",
 #		"desc": "Nihala, vzmeti in tiri",
@@ -109,7 +109,7 @@ func start_game() -> void:
 	NihanjeGameProgress.reset()
 	ElektrikaGameProgress.reset()
 	EnergyGameProgress.reset()
-	#FractionGameProgress.reset()
+	LightGameProgress.reset()
 	total_mistakes = 0
 	_finishing = false
 	in_game = true

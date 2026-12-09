@@ -129,11 +129,7 @@ func _finish_planet(scene: Node) -> void:
 		NihanjeGameProgress.completed.fill(true)
 	elif path == BAKERY:
 		id = "ulomki"
-		var pizza := scene.find_child("PizzaPuzzle", true, false)
-		if pizza != null:
-			pizza.set("visible", false)
-		for mode in 3:
-			FractionGameProgress.complete_mode(mode)
+		LightGameProgress.completed.fill(true)
 	elif path == GameState.STATION_SCENE:
 		_leave_station()
 		return

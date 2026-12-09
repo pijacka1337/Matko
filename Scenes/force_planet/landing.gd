@@ -36,7 +36,9 @@ func _ready() -> void:
 	% [ship_mass, start_altitude, start_velocity, GRAVITY]
 
 	print_debug(str(correct_force, " N"))
-
+	
+	$Calculator.set_target_symbol("F")
+	
 	$Calculator.add_symbol("v0", "v₀", start_velocity)
 	$Calculator.add_symbol("d", "d", start_altitude)
 	$Calculator.add_symbol("m", "m", ship_mass)

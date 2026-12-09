@@ -2,12 +2,15 @@ extends Control
 
 signal completed
 
+const BAKERY_SCENE := "res://Scenes/Bakery/Bakery.tscn"
+
 @onready var OBJECT_DISTANCE_CM := 15.0 + (randf() - 0.5) * 10
 @onready var FOCAL_LENGTH_CM := -10.0 + (randf() - 0.5) * 10
 const ANSWER_TOLERANCE_CM := 0.1
 
 var prediction_cm := NAN
 var expected_image_distance_cm := 0.0
+var finished := false
 
 @onready var content: GridContainer = $ScrollContainer/MarginContainer/HBoxContainer
 @onready var view = $ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/SimulationView
@@ -56,6 +59,8 @@ func _on_calculator_result_calculated(value: float) -> void:
 
 
 func _on_check_button_pressed() -> void:
+	if finished:
+		return
 	if is_nan(prediction_cm):
 		feedback_label.text = "Najprej s kalkulatorjem izračunaj lego slike."
 		return
@@ -63,11 +68,20 @@ func _on_check_button_pressed() -> void:
 	if absf(prediction_cm - expected_image_distance_cm) > ANSWER_TOLERANCE_CM:
 		feedback_label.text = "Izračun še ni pravilen. Preveri enačbo in predznak goriščne razdalje."
 		return
-	if not is_equal_approx(slider.value, expected_image_distance_cm):
+	if absf(slider.value - expected_image_distance_cm) > ANSWER_TOLERANCE_CM:
 		feedback_label.text = "Izračun je pravilen. Premakni oznako na izračunano lego."
 		return
 
 	feedback_label.text = "Odlično! Našel si pokončno, pomanjšano navidezno sliko."
+	finished = true
 	slider.editable = false
 	check_button.disabled = true
+	LightGameProgress.completed[2] = true
 	completed.emit()
+	get_tree().create_timer(1.0).timeout.connect(_return_to_planet)
+
+func _return_to_planet() -> void:
+	get_tree().change_scene_to_file(BAKERY_SCENE)
+
+func _on_back_button_pressed() -> void:
+	_return_to_planet()
