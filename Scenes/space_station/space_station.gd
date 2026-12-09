@@ -51,9 +51,9 @@ var director: StationDirector
 
 func _ready() -> void:
 	# Če postajo zaženeš samo zase, simuliraj, da je bil prejšnji planet opravljen.
-	if GameState.completed_planets.is_empty():
-		for i in debug_visit:
-			GameState.completed_planets.append(GameState.PLANET_ORDER[i])
+	#if GameState.completed_planets.is_empty():
+	#	for i in debug_visit:
+	#		GameState.completed_planets.append(GameState.PLANET_ORDER[i])
 	visit = GameState.station_visit()
 
 	puzzle_layer.visible = false

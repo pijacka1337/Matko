@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_calculator_result_calculated(value: float) -> void:
 	$Calculator.disable = true
-	if abs(value - correct_temp) >= 0.001:
+	if abs(value - correct_temp) >= 0.0001:
 		running = true
 		acceleration = min(
 			GRAVITY,
@@ -82,5 +82,5 @@ func _on_calculator_result_calculated(value: float) -> void:
 		)
 	else:
 		get_tree().create_timer(2.0).timeout.connect(func():
-			print_debug("win")
+			GameState.finish_planet("force_planet", 0)
 		)
