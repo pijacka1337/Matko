@@ -51,13 +51,13 @@ const PLANETS: Dictionary = {
 		"texture": "res://Assets/Sprites/planets/planet05.png",
 		"scene": "res://Scenes/krozenje_nihanje/nihanje_planet.tscn",
 	},
-	"elektrika_magnetizem": {
-		"name": "Planet elektrike in magnetizma",
-		"desc": "Naboji, kondenzatorji in nihajni krogi",
-		"brief": "Ladijski sistemi tečejo na elektriko: pilot mora razumeti polja, kondenzatorje in nihajne kroge.",
-		"texture": "res://Assets/Sprites/planets/planet03.png",
-		"scene": "res://Scenes/elektrika_magnetizem/elektrika_planet.tscn",
-	},
+	#"elektrika_magnetizem": {
+		#"name": "Planet elektrike in magnetizma",
+		#"desc": "Naboji, kondenzatorji in nihajni krogi",
+		#"brief": "Ladijski sistemi tečejo na elektriko: pilot mora razumeti polja, kondenzatorje in nihajne kroge.",
+		#"texture": "res://Assets/Sprites/planets/planet03.png",
+		#"scene": "res://Scenes/elektrika_magnetizem/elektrika_planet.tscn",
+	#},
 }
 
 var completed_planets: Array[String] = []
