@@ -126,23 +126,20 @@ func _objective_for(scene: Node) -> String:
 		return str(scene.call("get_objective"))
 
 	var path := scene.scene_file_path
-	if path == _scene_of("stevila"):
-		if NumbersGameProgress.has_played_number_blocks:
-			return "Pojdi skozi vrata na desni"
-		if scene.get("has_spoken_to_character") == true:
-			return "Popravi računalnik – pritisni E ob njem"
-		return "Pogovori se z delavcem za pultom"
+	# planet števil ("stevila") je izklopljen v GameState
+	#if path == _scene_of("stevila"):
+	#	if NumbersGameProgress.has_played_number_blocks:
+	#		return "Pojdi skozi vrata na desni"
+	#	if scene.get("has_spoken_to_character") == true:
+	#		return "Popravi računalnik – pritisni E ob njem"
+	#	return "Pogovori se z delavcem za pultom"
 
-	if path == _scene_of("merske_enote"):
-		if MarketGameProgress.all_completed():
-			return "Pojdi skozi vrata trgovine"
-		var done := int(MarketGameProgress.easy_completed) + int(MarketGameProgress.medium_completed) + int(MarketGameProgress.hard_completed)
-		return "Pomagaj strankam pri tehtanju  (%d/3)" % done
+	# pekarna ("ulomki") je izklopljena v GameState
+	#if path == _scene_of("ulomki"):
+	#	return "Pomagaj pekarju razrezati pice – pritisni E pri pultu"
 
-	if path == _scene_of("ulomki"):
-		return "Pomagaj pekarju razrezati pice – pritisni E pri pultu"
-
-	for id in [["krozenje_nihanje", NihanjeGameProgress], ["elektrika_magnetizem", ElektrikaGameProgress]]:
+	# tržnica ("merske_enote") zdaj gosti naloge kroženja in nihanja
+	for id in [["merske_enote", NihanjeGameProgress], ["elektrika_magnetizem", ElektrikaGameProgress]]:
 		if path == _scene_of(id[0]):
 			var progress: Node = id[1]
 			if progress.all_completed():
@@ -322,7 +319,7 @@ func _build() -> void:
 	_progress_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_progress_box)
 
-	var cap := UiKit.caption_label("Licenca pilota", 12)
+	var cap := UiKit.caption_label("Pot do prijatelja", 12)
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_progress_box.add_child(cap)
 

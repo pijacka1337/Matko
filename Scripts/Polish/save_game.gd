@@ -25,7 +25,7 @@ func _process(_delta: float) -> void:
 	var path := scene.scene_file_path
 	if path == GameState.ENDING_SCENE:
 		delete_save()
-	elif GameState.in_game and _is_checkpoint(path):  # scene, zagnane same zase (F6), ne prepišejo shranjene igre
+	elif _is_checkpoint(path):
 		save(path)
 
 
@@ -66,7 +66,7 @@ func describe() -> String:
 	if cfg.load(PATH) != OK:
 		return ""
 	var path: String = cfg.get_value("game", "scene", "")
-	var place := "Postaja Orion" if path == GameState.STATION_SCENE else ""
+	var place := "Vesoljska postaja" if path == GameState.STATION_SCENE else ""
 	for id in GameState.PLANETS:
 		if GameState.PLANETS[id]["scene"] == path:
 			place = GameState.PLANETS[id]["name"]
@@ -82,7 +82,6 @@ func continue_game() -> bool:
 	if path == "" or not ResourceLoader.exists(path):
 		return false
 
-	GameState.in_game = true
 	GameState.completed_planets.assign(cfg.get_value("game", "completed_planets", []))
 	GameState.total_mistakes = int(cfg.get_value("game", "total_mistakes", 0))
 	GameState.current_planet = str(cfg.get_value("game", "current_planet", ""))
@@ -102,7 +101,7 @@ func continue_game() -> bool:
 	var title := ""
 	var subtitle := ""
 	if path == GameState.STATION_SCENE:
-		title = "Postaja Orion"
+		title = "Vesoljska postaja"
 		subtitle = "Nadaljevanje"
 	else:
 		for id in GameState.PLANETS:

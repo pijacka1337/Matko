@@ -22,7 +22,6 @@ var running: bool = false
 var acceleration = 0.0 # m/s2
 var altitude = 0.0 # m
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Instructions.text = ("" \
 	+ "Intergalaktičnemu pristanišču se je pokvaril pristajalni sistem! " \
@@ -31,7 +30,7 @@ func _ready() -> void:
 	+ "decimalni mesti\n" \
 	+ "Masa rakete (m) je %.2f t. Pristajalne rakete se vklopijo na višini " \
 	+ "%.2f m, takrat se bo raketa proti tlom gibala s hitrostjo %.2f m/s. "\
-	+ "Gravitacijski pospešek planeta je enak zemljinemu, torej %.2f.\n" \
+	+ "Gravitacijski pospešek planeta (g) je enak zemljinemu, torej %.2f.\n" \
 	+ "Atmosfera planeta je dovolj redka, da lahko trenje zanemarimo. Raketa " \
 	+ "uporablja ultralahko gorivo, zato spremembo mase prav tako zanemarimo.") \
 	% [ship_mass, start_altitude, start_velocity, GRAVITY]
@@ -44,7 +43,6 @@ func _ready() -> void:
 	$Calculator.add_symbol("g", "g", GRAVITY)
 	pass # Replace with function body.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if not running:
 		return
@@ -78,10 +76,6 @@ func _physics_process(delta: float) -> void:
 				$Rocket.position.y = y_start
 				$Calculator.disable = false
 			)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func _on_calculator_result_calculated(value: float) -> void:
 	$Calculator.disable = true

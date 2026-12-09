@@ -4,30 +4,45 @@ const STATION_SCENE: String = "res://Scenes/space_station/space_station.tscn"
 const PLACEHOLDER_SCENE: String = "res://Scenes/placeholder_planet.tscn"
 const ENDING_SCENE: String = "res://Scenes/ending.tscn"
 
-const PLANET_ORDER: Array[String] = ["stevila", "merske_enote", "ulomki", "krozenje_nihanje", "elektrika_magnetizem"]
+# "stevila", "ulomki" (pekarna) in "krozenje_nihanje" (lastni planet) so izklopljeni: naloge kroženja in nihanja so zdaj na tržnici
+const PLANET_ORDER: Array[String] = ["merske_enote", "elektrika_magnetizem"]
 
 # Poti do scen planetov
 const PLANETS: Dictionary = {
-	"stevila": {
-		"name": "Planet števil",
-		"desc": "Števila in računanje",
-		"brief": "Pilot mora hitro in natančno računati.",
-		"texture": "res://Assets/Sprites/planets/planet06.png",
-		"scene": "res://Scenes/numbers_planet/numbers_planet.tscn",
-	},
+#	"stevila": {
+#		"name": "Planet števil",
+#		"desc": "Števila in računanje",
+#		"brief": "Pilot mora hitro in natančno računati.",
+#		"texture": "res://Assets/Sprites/planets/planet06.png",
+#		"scene": "res://Scenes/numbers_planet/numbers_planet.tscn",
+#	},
 	"merske_enote": {
-		"name": "Planet merskih enot",
-		"desc": "Tržnica in tehtnica",
-		"brief": "Pri nalaganju ladje je natančno merjenje mase ključno.",
+		"name": "Planet kroženja in nihanja",
+		"desc": "Nihala, vzmeti in tiri na tržnici",
+		"brief": "Za varen vstop v tir mora pilot znati izračunati hitrost kroženja in periodo nihanja.",
 		"texture": "res://Assets/Sprites/planets/planet09.png",
 		"scene": "res://Scenes/market/market_scene/market.tscn",
 	},
-	"ulomki": {
-		"name": "Planet ulomkov",
-		"desc": "Pekarna in ulomki",
-		"brief": "Gorivo in tovor je treba razdeliti na prave dele.",
-		"texture": "res://Assets/Sprites/planets/planet02.png",
-		"scene": "res://Scenes/Bakery/Bakery.tscn",
+#	"ulomki": {
+#		"name": "Planet ulomkov",
+#		"desc": "Pekarna in ulomki",
+#		"brief": "Gorivo in tovor je treba razdeliti na prave dele.",
+#		"texture": "res://Assets/Sprites/planets/planet02.png",
+#		"scene": "res://Scenes/Bakery/Bakery.tscn",
+#	},
+#	"krozenje_nihanje": {
+#		"name": "Planet kroženja in nihanja",
+#		"desc": "Nihala, vzmeti in tiri",
+#		"brief": "Za varen vstop v tir mora pilot znati izračunati hitrost kroženja in periodo nihanja.",
+#		"texture": "res://Assets/Sprites/planets/planet05.png",
+#		"scene": "res://Scenes/krozenje_nihanje/nihanje_planet.tscn",
+#	},
+	"elektrika_magnetizem": {
+		"name": "Planet elektrike in magnetizma",
+		"desc": "Naboji, kondenzatorji in nihajni krogi",
+		"brief": "Ladijski sistemi tečejo na elektriko: pilot mora razumeti polja, kondenzatorje in nihajne kroge.",
+		"texture": "res://Assets/Sprites/planets/planet03.png",
+		"scene": "res://Scenes/elektrika_magnetizem/elektrika_planet.tscn",
 	},
 	"krozenje_nihanje": {
 		"name": "Planet kroženja in nihanja",
@@ -47,7 +62,7 @@ const PLANETS: Dictionary = {
 
 var completed_planets: Array[String] = []
 var total_mistakes: int = 0
-var current_planet: String = "stevila"
+var current_planet: String = ""
 
 func planet_name(id: String) -> String:
 	if PLANETS.has(id):
