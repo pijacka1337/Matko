@@ -322,7 +322,7 @@ func _build() -> void:
 	_progress_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_progress_box)
 
-	var cap := UiKit.caption_label("Pot do prijatelja", 12)
+	var cap := UiKit.caption_label("Licenca pilota", 12)
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_progress_box.add_child(cap)
 

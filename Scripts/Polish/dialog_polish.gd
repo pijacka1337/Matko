@@ -219,12 +219,17 @@ func _update_dialog(d: DialogUi, delta: float) -> void:
 
 func _new_line(d: DialogUi) -> void:
 	var raw := d.text.text
+	var original := raw
 	var speaker := ""
 	var colon := raw.find(":")
 	if colon > 0 and colon <= 14 and raw.substr(0, colon).strip_edges().split(" ").size() == 1:
 		speaker = raw.substr(0, colon).strip_edges()
 		raw = raw.substr(colon + 1).strip_edges()
-		d.text.text = raw
+	# "Premikanje: W, A, S, D ..." ni govorec, ampak navodilo za tipke (NAMIG)
+	if speaker != "" and not speaker.to_lower() in ["matko", "vega"] and _is_controls_line(original):
+		speaker = ""
+		raw = original
+	d.text.text = raw
 	d.last_text = d.text.text
 
 	# Navodila za premikanje (WASD ...) so v vsakem planetu – pokažemo jih le enkrat
