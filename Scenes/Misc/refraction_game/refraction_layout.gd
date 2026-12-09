@@ -22,6 +22,7 @@ func _ready() -> void:
 	# generate the prompt
 	n1 = 1.0 + randf()
 	n2 = 1.0
+	print("[Expected answer] Refraction critical angle: %s degrees" % str(rad_to_deg(asin(n2 / n1))))
 	var prompt = "S pomočjo drsnika Matku pomagaj laser obrniti tako, da se bo na gladini tekočine zgodil popoln odboj. Lomni količnik spodnje tekočine n₁ je %.2f, količnik zgornje tekočine n₂ je %.2f. Nato s kalkulatorjem izračunaj še točno pri katerem vpadnem kotu alfa se to zgodi." % [n1, n2]
 	prompt_label.text = prompt
 	

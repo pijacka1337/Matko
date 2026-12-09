@@ -117,6 +117,7 @@ func _enter_step(new_step: int) -> void:
 			answer_panel.ask(P.stiffness(m_known, dx_known), "N/m")
 		1:
 			t_target = snappedf(P.period(randf_range(0.2, 1.0), k), 0.01)
+			print("[Expected answer] Oscillating spring mass: %s g" % str(P.mass_for_period(t_target, k) * 1000.0))
 			_swing(mass_slider.value / 1000.0, START_A)
 			task_label.text = "Isto vzmet (k = %s N/m) vpnemo vodoravno, telo drsi brez trenja.\nNastavi maso telesa tako, da bo nihajni čas T = %s s, in jo preveri.\nZa fine premike uporabi puščici na tipkovnici." % [F.num(k), F.num(t_target)]
 			hint_text = "T = 2π·√(m/k)  →  m = k·T² / (4π²)"

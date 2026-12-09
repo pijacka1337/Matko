@@ -118,6 +118,9 @@ func _enter_step(new_step: int) -> void:
 			hint_text = "Thomsonova enačba:  f = 1 / (2π·√(L·C))"
 			answer_panel.ask(P.frequency(l, c0) / 1000.0, "kHz")
 		3:
+			var target_capacitance := 1.0 / (l * pow(TAU * f_station, 2.0))
+			var target_area_cm2 := target_capacitance * d_cap / CAP.EPS0 * 1e4
+			print("[Expected answer] LC circuit tuning area: %s cm²" % str(target_area_cm2))
 			tuned = false
 			tuned_time = 0.0
 			tune_feedback.text = ""
