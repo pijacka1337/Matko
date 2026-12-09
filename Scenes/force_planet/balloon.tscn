@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bm74upsfog8su"]
+
+[ext_resource type="Script" uid="uid://dkb8eu3yhwaeq" path="res://Scenes/force_planet/balloon.gd" id="1_gyqpu"]
+[ext_resource type="Texture2D" uid="uid://dgqcbfvyosc8u" path="res://Assets/Sprites/force_planet/landing/sky.svg" id="1_wio3b"]
+[ext_resource type="Texture2D" uid="uid://3vx0qsv8g2wt" path="res://Assets/Sprites/force_planet/balloon/balloon.png" id="3_0otkk"]
+[ext_resource type="PackedScene" uid="uid://n0fgo8k7omwh" path="res://Scenes/Misc/calculator/Calculator.tscn" id="4_0otkk"]
+
+[node name="Balloon" type="Control" unique_id=1379656086]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gyqpu")
+
+[node name="Sky" type="Sprite2D" parent="." unique_id=1100269879]
+position = Vector2(123.5, 324)
+scale = Vector2(0.11784351, 0.099264726)
+texture = ExtResource("1_wio3b")
+
+[node name="Balloon" type="Sprite2D" parent="." unique_id=1539375857]
+position = Vector2(120.999985, 301)
+scale = Vector2(0.29427803, 0.29427806)
+texture = ExtResource("3_0otkk")
+
+[node name="Calculator" parent="." unique_id=1723894221 instance=ExtResource("4_0otkk")]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 29.0
+offset_right = 1117.0
+offset_bottom = 521.0
+
+[node name="Instructions" type="Label" parent="." unique_id=1113527519]
+custom_minimum_size = Vector2(377, 0)
+layout_mode = 0
+offset_left = 266.0
+offset_top = 17.0
+offset_right = 643.0
+offset_bottom = 648.0
+theme_override_constants/paragraph_spacing = 12
+text = "Navodila"
+autowrap_mode = 3
+
+[connection signal="result_calculated" from="Calculator" to="." method="_on_calculator_result_calculated"]
