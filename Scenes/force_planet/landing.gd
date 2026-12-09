@@ -41,7 +41,6 @@ func _ready() -> void:
 	$Calculator.add_symbol("d", "d", start_altitude)
 	$Calculator.add_symbol("m", "m", ship_mass)
 	$Calculator.add_symbol("g", "g", GRAVITY)
-	pass # Replace with function body.
 
 func _physics_process(delta: float) -> void:
 	if not running:
@@ -67,7 +66,7 @@ func _physics_process(delta: float) -> void:
 		if player_force_is_correct:
 			$Rocket.texture = ROCKET_SHUTDOWN
 			get_tree().create_timer(2.0).timeout.connect(func():
-				print_debug("ok")
+				get_tree().change_scene_to_file("res://Scenes/force_planet/planet.tscn")
 			)
 		else:
 			$Rocket.texture = EXPLOSION
