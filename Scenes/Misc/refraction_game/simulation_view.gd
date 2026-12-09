@@ -67,10 +67,5 @@ func _draw() -> void:
 	if sin_beta <= 1.0:
 		var laser_refracted = Vector2(0, -size.y / 2).rotated(beta)
 		var laser_refracted_start = middle + laser_refracted
-		draw_dashed_line(
-			laser_refracted_start,
-			middle,
-			Color("#FF0000", 0.5),
-			2.0
-		)
+		draw_dashed_line(laser_refracted_start, middle, Color("#FF0000", 0.5), 2.0)
 	

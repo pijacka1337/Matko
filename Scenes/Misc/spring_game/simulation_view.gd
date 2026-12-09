@@ -78,29 +78,14 @@ func _draw() -> void:
 	var floor_level = size.y - 50
 	
 	# draw floor
-	draw_line(
-		Vector2(0, floor_level),
-		Vector2(size.x / 2, floor_level),
-		Color("#777777"),
-		2
-	)
+	draw_line(Vector2(0, floor_level), Vector2(size.x / 2, floor_level), Color("#777777"), 2)
 	
 	# draw slope
 	var slope_end = Vector2(size.x / 2 + platform_height_m * PX_PER_M / tan(SLOPE_ANGLE), floor_level - platform_height_m * PX_PER_M)
-	draw_line(
-		Vector2(size.x / 2, floor_level),
-		slope_end,
-		Color("#777777"),
-		2
-	)
+	draw_line(Vector2(size.x / 2, floor_level), slope_end, Color("#777777"), 2)
 	
 	# draw top of slope
-	draw_line(
-		slope_end,
-		Vector2(size.x, floor_level - platform_height_m * PX_PER_M),
-		Color("#777777"),
-		2
-	)
+	draw_line(slope_end, Vector2(size.x, floor_level - platform_height_m * PX_PER_M), Color("#777777"), 2)
 	
 	# draw rough part
 	draw_line(
