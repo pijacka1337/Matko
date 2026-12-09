@@ -34,6 +34,7 @@ NumbersGameProgress="*uid://lqycmffskboc"
 FractionGameProgress="*uid://bl0frtelkfekf"
 NihanjeGameProgress="*res://Scenes/krozenje_nihanje/nihanje_game_progress.gd"
 ElektrikaGameProgress="*res://Scenes/elektrika_magnetizem/elektrika_game_progress.gd"
+EnergyGameProgress="*res://Scenes/energy_planet/energy_game_progress.gd"
 
 [display]
 

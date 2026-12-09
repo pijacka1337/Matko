@@ -2,6 +2,8 @@ extends Control
 
 signal completed
 
+const PLANET_SCENE := "res://Scenes/energy_planet/energy_planet.tscn"
+
 const ANSWER_TOLERANCE_M := 0.02
 const HEIGHT_TOLERANCE_M := 0.11
 
@@ -82,9 +84,14 @@ func _on_simulation_view_run_finished(collided: bool) -> void:
 		feedback_label.text = "Odlično! Matko se je ustavil tik pred steno."
 		finished = true
 		calculator.disable = true
+		EnergyGameProgress.completed[0] = true
 		completed.emit()
 		return
 
 	try_button.disabled = false
 	slider.editable = true
 	calculator.disable = false
+
+
+func _on_return_button_pressed() -> void:
+	get_tree().change_scene_to_file(PLANET_SCENE)
