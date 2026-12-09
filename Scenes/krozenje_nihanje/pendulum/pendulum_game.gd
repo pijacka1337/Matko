@@ -87,6 +87,7 @@ func _enter_step(new_step: int) -> void:
 			answer_panel.ask(g_true, "m/s²")
 		1:
 			t_target = snappedf(P.period(randf_range(0.4, 2.5), g_player), 0.1)
+			print("[Expected answer] Pendulum length: %s m" % str(P.length_for_period(t_target, g_player)))
 			task_label.text = "Uro ladje moramo umeriti: nihalo naj ima nihajni čas T = %s s.\nZ drsnikom nastavi dolžino (g = %s m/s²) in jo preveri." % [F.num(t_target), F.num(g_player)]
 			hint_text = "T = 2π·√(l/g)  →  l = g·T² / (4π²)"
 			length_feedback.text = ""

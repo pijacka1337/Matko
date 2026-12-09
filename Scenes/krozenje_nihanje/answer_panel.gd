@@ -51,6 +51,7 @@ static func format_result(x: float) -> String:
 func ask(new_expected: float, new_unit: String = unit) -> void:
 	expected = new_expected
 	unit = new_unit
+	print("[Expected answer] %s: %s %s" % [get_parent().get_parent().get_parent().name, str(expected), unit])
 	unit_label.text = unit
 	input.text = ""
 	feedback.text = ""

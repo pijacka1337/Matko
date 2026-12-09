@@ -114,6 +114,7 @@ func _enter_step(new_step: int) -> void:
 			hint_text = "q = N·e  →  N = q / e,   e = 1,6·10⁻¹⁹ C"
 			answer_panel.ask(n_electrons, "")
 		1:
+			print("[Expected answer] Droplet floating voltage: %s V" % str(u_float))
 			_center()
 			_set_voltage(voltage_slider.value)
 			voltage_check.disabled = false

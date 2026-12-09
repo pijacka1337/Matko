@@ -7,6 +7,7 @@ signal completed
 const ANSWER_TOLERANCE_CM := 0.1
 
 var prediction_cm := NAN
+var expected_image_distance_cm := 0.0
 
 @onready var content: GridContainer = $ScrollContainer/MarginContainer/HBoxContainer
 @onready var view = $ScrollContainer/MarginContainer/HBoxContainer/VBoxContainer/SimulationView
@@ -21,6 +22,8 @@ var prediction_cm := NAN
 func _ready() -> void:
 	get_window().size_changed.connect(_update_columns)
 	_update_columns()
+	expected_image_distance_cm = 1.0 / (1.0 / FOCAL_LENGTH_CM - 1.0 / OBJECT_DISTANCE_CM)
+	print("[Expected answer] Concave lens image distance: %s cm" % str(expected_image_distance_cm))
 
 	prompt_label.text = ("Pomagaj Matku poiskati navidezno sliko puščice. " +
 		"Predmet je od razpršilne leče oddaljen %.2f cm (dₒ), goriščna razdalja pa je %.2f cm (f). " +
@@ -57,11 +60,10 @@ func _on_check_button_pressed() -> void:
 		feedback_label.text = "Najprej s kalkulatorjem izračunaj lego slike."
 		return
 
-	var image_distance_cm := 1.0 / (1.0 / FOCAL_LENGTH_CM - 1.0 / OBJECT_DISTANCE_CM)
-	if absf(prediction_cm - image_distance_cm) > ANSWER_TOLERANCE_CM:
+	if absf(prediction_cm - expected_image_distance_cm) > ANSWER_TOLERANCE_CM:
 		feedback_label.text = "Izračun še ni pravilen. Preveri enačbo in predznak goriščne razdalje."
 		return
-	if not is_equal_approx(slider.value, image_distance_cm):
+	if not is_equal_approx(slider.value, expected_image_distance_cm):
 		feedback_label.text = "Izračun je pravilen. Premakni oznako na izračunano lego."
 		return
 

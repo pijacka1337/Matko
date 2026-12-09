@@ -29,6 +29,7 @@ func _ready() -> void:
 
 	k = snappedf(randf_range(0.2, 0.5), 0.01)
 	dmax = snappedf(randf_range(10.0, 18.0), 0.01)
+	print("[Expected answer] Slope maximum height: %s m" % str(k * dmax))
 	prompt_label.text = ("Matko se želi spustiti po klancu, ne da bi se zaletel v steno. " +
 		"Stena je %.2f m (dmax) od vznožja klanca, koeficient trenja na ravnini pa je %.2f (k). " +
 		"Na klancu ni trenja. Izračunaj največjo varno začetno višino h₀, " +

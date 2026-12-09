@@ -103,6 +103,7 @@ func _enter_step(new_step: int) -> void:
 			hint_text = "Q = C·U"
 			answer_panel.ask(P.charge(c, u0), "C")
 		2:
+			print("[Expected answer] Capacitor slit voltage: %s V" % str(u_target))
 			u = voltage_slider.value
 			_set_voltage(u)
 			flight = -1.0

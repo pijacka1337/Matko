@@ -13,6 +13,7 @@ var friction_coefficient := 0.2
 var rough_distance_m := 2.0
 var platform_height_m := 1.5
 var prediction_n_per_m := NAN
+var required_stiffness := 0.0
 var finished := false
 
 @onready var content: GridContainer = $ScrollContainer/MarginContainer/HBoxContainer
@@ -34,6 +35,10 @@ func _ready() -> void:
 	friction_coefficient = randi_range(3, 7) / 20.0
 	rough_distance_m = randi_range(15, 25) / 10.0
 	platform_height_m = randi_range(11, 18) / 10.0
+	required_stiffness = 2.0 * mass_kg * GRAVITY * (
+		platform_height_m + friction_coefficient * rough_distance_m
+	) / (compression_m * compression_m)
+	print("[Expected answer] Energy spring stiffness: %s N/m" % str(required_stiffness))
 
 	prompt_label.text = ("Matko želi z vzmetjo izstreliti voziček na ploščad. " +
 		"Masa vozička je %.1f kg (m), vzmet je stisnjena za %.2f m (x), " +
@@ -89,9 +94,6 @@ func _on_check_button_pressed() -> void:
 		feedback_label.text = "Najprej s kalkulatorjem izračunaj togost vzmeti."
 		return
 
-	var required_stiffness := 2.0 * mass_kg * GRAVITY * (
-		platform_height_m + friction_coefficient * rough_distance_m
-	) / (compression_m * compression_m)
 	if absf(prediction_n_per_m - required_stiffness) > ANSWER_TOLERANCE_N_PER_M:
 		feedback_label.text = "Izračun še ni pravilen. Upoštevaj višino in delo trenja."
 		return
